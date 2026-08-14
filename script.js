@@ -50,12 +50,32 @@
     return h.includes('ma so') || h === 'ma' || h.includes('code') || h.includes('id');
   }
 
-  function formatValue(value) {
+  function isDateHeader(header) {
+    const h = normalize(header);
+    return h.includes('ngay') || h.includes('date');
+  }
+
+  function excelSerialToDate(serial) {
+    // Quy đổi số serial ngày của Excel (gốc 1899-12-30) sang mốc UTC chuẩn,
+    // rồi tách lấy đúng năm/tháng/ngày lịch — không lệch múi giờ.
+    const utcMs = Math.round((serial - 25569) * 86400000);
+    const d = new Date(utcMs);
+    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+
+  function formatDate(date) {
+    const d = String(date.getDate()).padStart(2, '0');
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const y = date.getFullYear();
+    return `${d}/${m}/${y}`;
+  }
+
+  function formatValue(label, value) {
     if (value instanceof Date) {
-      const d = String(value.getDate()).padStart(2, '0');
-      const m = String(value.getMonth() + 1).padStart(2, '0');
-      const y = value.getFullYear();
-      return `${d}/${m}/${y}`;
+      return formatDate(value);
+    }
+    if (isDateHeader(label) && typeof value === 'number' && value > 0) {
+      return formatDate(excelSerialToDate(value));
     }
     return value === '' ? '—' : value;
   }
@@ -116,7 +136,7 @@
 
       const valueEl = document.createElement('span');
       valueEl.className = 'result-value';
-      valueEl.textContent = formatValue(value);
+      valueEl.textContent = formatValue(label, value);
 
       rowEl.append(labelEl, valueEl);
       els.resultList.appendChild(rowEl);
