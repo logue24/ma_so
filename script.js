@@ -50,13 +50,23 @@
     return h.includes('ma so') || h === 'ma' || h.includes('code') || h.includes('id');
   }
 
+  function formatValue(value) {
+    if (value instanceof Date) {
+      const d = String(value.getDate()).padStart(2, '0');
+      const m = String(value.getMonth() + 1).padStart(2, '0');
+      const y = value.getFullYear();
+      return `${d}/${m}/${y}`;
+    }
+    return value === '' ? '—' : value;
+  }
+
   async function loadData() {
     try {
       const res = await fetch(DATA_URL, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
 
       const buffer = await res.arrayBuffer();
-      const workbook = XLSX.read(buffer, { type: 'array' });
+      const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
       const sheet = workbook.Sheets[workbook.SheetNames[0]];
       const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
 
@@ -106,7 +116,7 @@
 
       const valueEl = document.createElement('span');
       valueEl.className = 'result-value';
-      valueEl.textContent = value === '' ? '—' : value;
+      valueEl.textContent = formatValue(value);
 
       rowEl.append(labelEl, valueEl);
       els.resultList.appendChild(rowEl);
