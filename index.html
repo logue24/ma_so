@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFEFF4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Tra Cứu Mã Số</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="app-icon">🔍</div>
+    <h1>Tra Cứu Mã Số</h1>
+    <p class="app-subtitle">Nhập mã số để xem thông tin chi tiết</p>
+  </header>
+
+  <main class="card">
+    <div class="search-row">
+      <div class="input-wrap">
+        <svg class="icon-search" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input id="searchInput" type="text" inputmode="text" enterkeyhint="search"
+               placeholder="Nhập mã số..." autocomplete="off" spellcheck="false" disabled>
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="Xóa" hidden>✕</button>
+      </div>
+      <button id="searchBtn" class="search-btn" type="button" disabled>Tra cứu</button>
+    </div>
+
+    <div id="statusBox" class="status-box" hidden></div>
+
+    <div id="resultPanel" class="result-panel" hidden>
+      <div class="result-header">
+        <span class="result-badge">✓ Đã tìm thấy</span>
+      </div>
+      <div id="resultList" class="result-list"></div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© <span id="year"></span> Bản quyền đã được bảo lưu.</p>
+  </footer>
+
+</div>
+
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="spinner"></div>
+  <p>Đang tải dữ liệu...</p>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
