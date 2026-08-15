@@ -71,9 +71,6 @@
   }
 
   function formatValue(label, value) {
-    if (value instanceof Date) {
-      return formatDate(value);
-    }
     if (isDateHeader(label) && typeof value === 'number' && value > 0) {
       return formatDate(excelSerialToDate(value));
     }
@@ -86,7 +83,7 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
 
       const buffer = await res.arrayBuffer();
-      const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
+      const workbook = XLSX.read(buffer, { type: 'array' });
       const sheet = workbook.Sheets[workbook.SheetNames[0]];
       const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
 
